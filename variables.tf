@@ -24,6 +24,13 @@ EOT
     ])
     error_message = "all of: must be between 3 and 63 characters; must contain only lowercase letters, numbers, hyphens or periods; must start with a lowercase letter or number; must end with a lowercase letter or number; must not contain consecutive periods or \".-\" / \"-.\" sequences; must not be formatted as an IPv4 address"
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.netapp_volume_bucket_lookup : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.netapp_volume_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
 }
 
